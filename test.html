@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>开始测试 · 九型人格倾向测评</title>
+<meta name="description" content="45 道题，约 6 分钟。凭第一反应作答，不要过度思考。">
+<meta name="theme-color" content="#4b5ee4">
+<link rel="canonical" href="/enneagram/test.html">
+<link rel="icon" href="/enneagram/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/enneagram/assets/app.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="九型人格倾向测评">
+<meta property="og:title" content="开始测试 · 九型人格倾向测评">
+<meta property="og:description" content="45 道题，约 6 分钟。凭第一反应作答，不要过度思考。">
+<meta property="og:url" content="/enneagram/test">
+<meta property="og:image" content="/enneagram/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"九型人格倾向测评","url":""}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="/enneagram/">
+      <span class="logo-mark">9</span>
+      <span>九型人格</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+    <nav class="nav" id="nav">
+      <a href="/enneagram/" class="">首页</a>
+      <a href="/enneagram/types.html" class="">九种类型</a>
+      <a href="/enneagram/wings.html" class="">侧翼</a>
+      <a href="/enneagram/compare.html" class="">类型对比</a>
+      <a href="/enneagram/faq.html" class="">关于</a>
+      <a href="/enneagram/test.html" class="btn-nav">开始测试</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+
+<div class="test-shell">
+  <div id="stage-intro">
+    <div class="test-intro">
+      <span class="eyebrow"><span class="dot"></span>九型人格倾向测评</span>
+      <h1>先别想「我应该是谁」</h1>
+      <p>接下来 45 句话，请按<b>平时的你</b>来选。第一反应通常最准——那些你不需要思考就点头的句子，才是真的。</p>
+      <div class="intro-facts">
+        <div><b>45</b>道题目</div>
+        <div><b>6</b>分钟</div>
+        <div><b>9</b>个维度</div>
+        <div><b>0</b>元</div>
+      </div>
+      <button class="btn btn-primary" id="btnStart">开始作答 →</button>
+      <p class="small muted" style="margin-top:22px">答题过程自动保存进度，中途刷新不会丢。不收集姓名、手机号或邮箱。</p>
+    </div>
+  </div>
+
+  <div id="stage-quiz" class="hide">
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span><b id="pCur">1</b> / <span id="pAll">45</span></span>
+        <span id="pPct">0%</span>
+      </div>
+      <div class="progress-track"><i id="pBar"></i></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-index">第 <span id="qNo">1</span> 题</div>
+      <div class="q-text" id="qText">加载中…</div>
+      <div class="opts" id="opts"></div>
+      <div class="q-nav">
+        <button class="btn btn-ghost btn-sm" id="btnPrev">← 上一题</button>
+        <span class="q-hint" id="qHint">选择后自动进入下一题</span>
+        <button class="btn btn-ghost btn-sm" id="btnNext">下一题 →</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+
+  <div id="stage-loading" class="hide">
+    <div class="center-box">
+      <div class="err-code" style="color:var(--brand-soft)">◔</div>
+      <h1>正在计算你的九维分布</h1>
+      <p class="muted" id="loadMsg">交叉加权中…</p>
+    </div>
+  </div>
+
+  <div id="stage-error" class="hide">
+    <div class="center-box">
+      <h1>提交失败了</h1>
+      <p id="errMsg">网络似乎不太稳定，你的答案还在本地保存着。</p>
+      <button class="btn btn-primary" id="btnRetry">重试提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__ITEMS__ = null;
+</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="logo" href="/enneagram/" style="margin-bottom:12px">
+          <span class="logo-mark">9</span><span>九型人格</span>
+        </a>
+        <p>一个免费的九型人格（Enneagram）在线测评工具。45 道题，约 6 分钟，输出核心类型、侧翼、三中心分布与成长建议。无需注册，不收集个人信息。</p>
+      </div>
+      <div>
+        <h4>测评</h4>
+        <a href="/enneagram/test.html">开始测试</a>
+        <a href="/enneagram/types.html">九种类型</a>
+        <a href="/enneagram/wings.html">18 种侧翼</a>
+        <a href="/enneagram/compare.html">类型对比</a>
+      </div>
+      <div>
+        <h4>九种类型</h4>
+        <a href="/enneagram/type/1.html">1号 完美主义者</a>
+        <a href="/enneagram/type/2.html">2号 助人者</a>
+        <a href="/enneagram/type/3.html">3号 成就者</a>
+        <a href="/enneagram/type/4.html">4号 浪漫主义者</a>
+        <a href="/enneagram/type/5.html">5号 观察者</a>
+      </div>
+      <div>
+        <h4>更多</h4>
+        <a href="/enneagram/type/6.html">6号 忠诚者</a>
+        <a href="/enneagram/type/7.html">7号 活跃者</a>
+        <a href="/enneagram/type/8.html">8号 挑战者</a>
+        <a href="/enneagram/type/9.html">9号 和平者</a>
+        <a href="/enneagram/about.html">方法论</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 九型人格倾向测评 · 本站内容仅供自我探索参考，不构成心理诊断或医疗建议。</span>
+      <span><a href="/enneagram/about.html">方法论</a> · <a href="/enneagram/privacy.html">隐私政策</a> · <a href="/enneagram/faq.html">常见问题</a></span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="/enneagram/assets/ennea-core.js"></script>
+<script src="/enneagram/assets/app.js" defer></script>
+</body>
+</html>
+

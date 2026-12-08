@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://1976429093z-byte.github.io/enneagram/sitemap.xml

@@ -1,0 +1,245 @@
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="/enneagram/">
+      <span class="logo-mark">9</span>
+      <span>九型人格</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+    <nav class="nav" id="nav">
+      <a href="/enneagram/" class="">首页</a>
+      <a href="/enneagram/types.html" class="">九种类型</a>
+      <a href="/enneagram/wings.html" class="">侧翼</a>
+      <a href="/enneagram/compare.html" class="">类型对比</a>
+      <a href="/enneagram/faq.html" class="">关于</a>
+      <a href="/enneagram/test.html" class="btn-nav">开始测试</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+
+<div class="wrap" style="max-width:1080px">
+  <div class="result-hero" style="--tc:{{COLOR}}">
+    <div class="rh-label">你的九型人格倾向</div>
+    <h1>{{H1}}</h1>
+    <div class="rh-sub">{{TAGLINE}}</div>
+    <div class="rh-badges">
+      <span class="badge">{{BADGE_WING}}</span>
+      <span class="badge">{{BADGE_CENTER}}</span>
+      <span class="badge">{{BADGE_CLARITY}}</span>
+      <span class="badge">{{BADGE_DURATION}}</span>
+    </div>
+  </div>
+
+  <div class="result-body">
+    <div>
+      <div class="panel">
+        <h2>你的核心画像</h2>
+        <p class="lead">{{SUMMARY}}</p>
+        <div class="divider"></div>
+        <dl class="kv">
+          <dt>核心渴望</dt><dd>{{CORE_DESIRE}}</dd>
+          <dt>核心恐惧</dt><dd>{{CORE_FEAR}}</dd>
+          <dt>注意力焦点</dt><dd>{{FOCUS}}</dd>
+          <dt>底层执念</dt><dd>{{DEADLY_SIN}}</dd>
+        </dl>
+        <h3>内在驱动力</h3>
+        <ul><li>{{MOTIV1}}</li><li>{{MOTIV2}}</li><li>{{MOTIV3}}</li><li>{{MOTIV4}}</li></ul>
+      </div>
+
+      <div class="panel">
+        <h2>{{WING_HEAD}}</h2>
+        
+        <p><b>{{WING_TITLE}}</b>{{WING_DESC}}</p>
+        
+        
+        <p class="small muted">侧翼（Wing）指你的主类型受相邻哪一种类型影响更多。它解释了为什么同样是 {{TID}} 号，两个人的表现可以差别很大。</p>
+      </div>
+
+      <div class="panel">
+        <h2>九维分数分布</h2>
+        <div class="bars">{{SCORE_ROWS}}</div>
+      </div>
+
+      <div class="panel">
+        <h2>压力与成长：你的两条动态路径</h2>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>{{STRESS_HEAD}}</h4>
+            <p>{{STRESS_DESC}}</p>
+          </div>
+          <div class="mini-card">
+            <h4>{{SECURITY_HEAD}}</h4>
+            <p>{{SECURITY_DESC}}</p>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:14px">这是九型人格里最实用的部分：它描述的不是标签，而是你在不同状态下会「变成谁」。</p>
+      </div>
+
+      <div class="panel">
+        <h2>你的优势与盲点</h2>
+        <div class="two-col">
+          <div>
+            <h3 style="margin-top:0">天然优势</h3>
+            <ul class="chip-list"><li class="chip ok">{{STRENGTH1}}</li><li class="chip ok">{{STRENGTH2}}</li><li class="chip ok">{{STRENGTH3}}</li><li class="chip ok">{{STRENGTH4}}</li><li class="chip ok">{{STRENGTH5}}</li></ul>
+          </div>
+          <div>
+            <h3 style="margin-top:0">容易踩的坑</h3>
+            <ul class="chip-list"><li class="chip warn">{{WEAKNESS1}}</li><li class="chip warn">{{WEAKNESS2}}</li><li class="chip warn">{{WEAKNESS3}}</li><li class="chip warn">{{WEAKNESS4}}</li><li class="chip warn">{{WEAKNESS5}}</li></ul>
+          </div>
+        </div>
+        <h3>健康状态下的你</h3>
+        <p>{{ST_HEALTHY}}</p>
+        <h3>一般状态下的你</h3>
+        <p>{{ST_AVERAGE}}</p>
+        <h3>压力过载时的你</h3>
+        <p>{{ST_STRESSED}}</p>
+      </div>
+
+      <div class="panel">
+        <h2>关系、职场与成长</h2>
+        <h3>亲密关系中的模式</h3>
+        <p>{{RELATIONSHIP}}</p>
+        <h3>职场中的你</h3>
+        <p>{{WORKPLACE}}</p>
+        <h3>适合的方向</h3>
+        <ul class="chip-list"><li class="chip">{{CAREER1}}</li><li class="chip">{{CAREER2}}</li><li class="chip">{{CAREER3}}</li><li class="chip">{{CAREER4}}</li><li class="chip">{{CAREER5}}</li><li class="chip">{{CAREER6}}</li><li class="chip">{{CAREER7}}</li></ul>
+        <h3>可以马上做的成长动作</h3>
+        <ul><li>{{GROW1}}</li><li>{{GROW2}}</li><li>{{GROW3}}</li><li>{{GROW4}}</li><li>{{GROW5}}</li></ul>
+        <h3>你可能被误判成</h3>
+        <ul><li>{{MISTYPE1}}</li><li>{{MISTYPE2}}</li><li>{{MISTYPE3}}</li></ul>
+      </div>
+
+      <div class="panel">
+        <h2>这份结果准吗</h2>
+        <p>你的最高分是 <b>{{TOP1_ID}}号（{{TOP1_RAW}}）</b> 分，第二高是 <b>{{TOP2_ID}}号 {{TOP2_NAME}}</b>，
+        第三是 {{TOP3_ID}}号 {{TOP3_NAME}}。前两名相差 {{MARGIN}} 分，判定为「{{CLARITY}}」。</p>
+        <p class="small muted">如果清晰度偏低，说明你身上同时有两种类型的动机在拉扯——这在九型人格里很常见，通常与成长环境或当前人生阶段有关。可以对照 <a href="/enneagram/type/{{TOP2_ID}}">{{TOP2_ID}}号 {{TOP2_NAME}}</a> 的描述再读一遍，看哪一份更「扎心」。</p>
+      </div>
+
+      <div class="panel">
+        <h2>留下你的反馈</h2>
+        <div id="fbForm">
+          <p class="small muted">这个结果像你吗？你的反馈会用来改进题目与文案。</p>
+          <div class="stars">
+            <button class="star" data-v="1">★</button><button class="star" data-v="2">★</button>
+            <button class="star" data-v="3">★</button><button class="star" data-v="4">★</button>
+            <button class="star" data-v="5">★</button>
+          </div>
+          <div class="yn">
+            <button data-v="1">描述得挺准</button>
+            <button data-v="0">和我不太像</button>
+          </div>
+          <textarea id="fbComment" placeholder="想补充点什么？（可选）"></textarea>
+          <div style="margin-top:12px"><button class="btn btn-primary btn-sm" id="fbSubmit">提交反馈</button></div>
+        </div>
+        <div id="fbThanks" class="thanks hide">已收到，谢谢你的反馈。</div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel score-card">
+        <h2 style="font-size:16px">九维雷达</h2>
+        <div class="radar-wrap"><canvas id="radar" width="560" height="560"></canvas></div>
+        <div class="share-row" style="margin-top:16px">
+          <button class="btn btn-ghost btn-sm" data-copy="">复制结果链接</button>
+          <a class="btn btn-ghost btn-sm" href="/enneagram/test.html">重新测一次</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="font-size:16px">前三倾向</h2>
+        
+        <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)">
+          <span style="width:26px;height:26px;border-radius:8px;background:{{COLOR}};color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto">{{TOP1_ID}}</span>
+          <div>
+            <div style="font-weight:650;font-size:14px"><a href="/enneagram/type/{{TID}}">{{TOP1_NAME}}</a> <span class="muted" style="font-weight:400">{{TOP1_DISPLAY}}</span></div>
+            <div class="small muted">{{TAGLINE}}</div>
+          </div>
+        </div>
+        
+        <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)">
+          <span style="width:26px;height:26px;border-radius:8px;background:#7A8C4E;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto">{{TOP2_ID}}</span>
+          <div>
+            <div style="font-weight:650;font-size:14px"><a href="/enneagram/type/6.html">6号 忠诚者</a> <span class="muted" style="font-weight:400">{{TOP2_DISPLAY}}</span></div>
+            <div class="small muted">{{TOP2_TAGLINE}}</div>
+          </div>
+        </div>
+        
+        <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)">
+          <span style="width:26px;height:26px;border-radius:8px;background:#9B6BD6;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto">{{TOP3_ID}}</span>
+          <div>
+            <div style="font-weight:650;font-size:14px"><a href="/enneagram/type/4.html">4号 浪漫主义者</a> <span class="muted" style="font-weight:400">{{TOP3_DISPLAY}}</span></div>
+            <div class="small muted">{{TOP3_TAGLINE}}</div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="panel">
+        <h2 style="font-size:16px">三中心分布</h2>
+        <div class="small muted" style="margin-bottom:8px">你在哪一套系统上投入最多能量</div>
+        <dl class="kv" style="grid-template-columns:70px 1fr">
+          <dt>腹中心</dt><dd>{{CENTER_GUT_VAL}}</dd>
+          <dt>心中心</dt><dd>{{CENTER_HEART_VAL}}</dd>
+          <dt>脑中心</dt><dd>{{CENTER_HEAD_VAL}}</dd>
+        </dl>
+        <p class="small muted" style="margin-top:10px">{{CENTER_DESC}}</p>
+      </div>
+
+      <div class="panel">
+        <h2 style="font-size:16px">相关类型</h2>
+        <p class="small"><a href="/enneagram/type/7.html">{{REL_STRESS}}</a></p>
+        <p class="small"><a href="/enneagram/type/8.html">{{REL_GROWTH}}</a></p>
+        <p class="small"><a href="/enneagram/compare.html?a={{TID}}&b={{TID2}}">{{REL_COMPARE}}</a></p>
+        <p class="small"><a href="/enneagram/type/{{TID}}">{{REL_ARCHIVE}}</a></p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="logo" href="/enneagram/" style="margin-bottom:12px">
+          <span class="logo-mark">9</span><span>九型人格</span>
+        </a>
+        <p>一个免费的九型人格（Enneagram）在线测评工具。45 道题，约 6 分钟，输出核心类型、侧翼、三中心分布与成长建议。无需注册，不收集个人信息。</p>
+      </div>
+      <div>
+        <h4>测评</h4>
+        <a href="/enneagram/test.html">开始测试</a>
+        <a href="/enneagram/types.html">九种类型</a>
+        <a href="/enneagram/wings.html">18 种侧翼</a>
+        <a href="/enneagram/compare.html">类型对比</a>
+      </div>
+      <div>
+        <h4>九种类型</h4>
+        <a href="/enneagram/type/1.html">1号 完美主义者</a>
+        <a href="/enneagram/type/2.html">2号 助人者</a>
+        <a href="/enneagram/type/3.html">3号 成就者</a>
+        <a href="/enneagram/type/4.html">4号 浪漫主义者</a>
+        <a href="/enneagram/type/5.html">5号 观察者</a>
+      </div>
+      <div>
+        <h4>更多</h4>
+        <a href="/enneagram/type/{{TOP2_ID}}">{{TOP2_ID}}号 {{TOP2_NAME}}</a>
+        <a href="/enneagram/type/7.html">7号 活跃者</a>
+        <a href="/enneagram/type/8.html">8号 挑战者</a>
+        <a href="/enneagram/type/9.html">9号 和平者</a>
+        <a href="/enneagram/about.html">方法论</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 九型人格倾向测评 · 本站内容仅供自我探索参考，不构成心理诊断或医疗建议。</span>
+      <span><a href="/enneagram/about.html">方法论</a> · <a href="/enneagram/privacy.html">隐私政策</a> · <a href="/enneagram/faq.html">常见问题</a></span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+

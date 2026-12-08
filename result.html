@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>测评结果 · 九型人格倾向测评</title>
+<meta name="description" content="我的九型人格倾向测评结果。">
+<meta name="theme-color" content="#4b5ee4">
+<link rel="icon" href="/enneagram/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/enneagram/assets/app.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="九型人格倾向测评">
+<meta property="og:title" content="测评结果 · 九型人格倾向测评">
+<meta property="og:description" content="我的九型人格倾向测评结果。">
+<meta property="og:image" content="/enneagram/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="app"></div>
+<noscript><div style="padding:60px 20px;text-align:center">这个结果页需要 JavaScript 才能显示。</div></noscript>
+<script src="/enneagram/assets/ennea-core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+
+  function fatal(msg) {
+    app.innerHTML = '<header class="site-header"><div class="wrap header-in">' +
+      '<a class="logo" href="/enneagram/"><span class="logo-mark">9</span><span>九型人格</span></a>' +
+      '<nav class="nav" id="nav"><a href="/enneagram/">首页</a><a href="/enneagram/types.html">九种类型</a>' +
+      '<a href="/enneagram/wings.html">侧翼</a><a href="/enneagram/compare.html">类型对比</a><a href="/enneagram/faq.html">关于</a>' +
+      '<a href="/enneagram/test.html" class="btn-nav">开始测试</a></nav></div></header>' +
+      '<main><div class="wrap" style="padding:80px 0;text-align:center">' +
+      '<h1 style="font-size:26px">' + msg + '</h1>' +
+      '<p class="lead">链接可能不完整，重新测一次就能生成新的结果。</p>' +
+      '<a class="btn btn-primary" href="/enneagram/test.html">重新测一次</a> ' +
+      '<a class="btn btn-ghost" href="/enneagram/">回到首页</a></div></main>';
+  }
+
+  var code = (location.hash || "").replace(/^#/, "");
+  if (!code) { fatal("没有找到结果数据"); return; }
+
+  var res = window.ENNEA.decode(code);
+  if (!res) { fatal("结果链接已损坏"); return; }
+
+  Promise.all([
+    fetch("app/result-body.tpl.html").then(function (r) { return r.text(); }),
+    fetch("data/content.json").then(function (r) { return r.json(); })
+  ]).then(function (arr) {
+    var tpl = arr[0], content = arr[1];
+    var out = window.ENNEA.render(tpl, res, content, { token: code.slice(0, 12) });
+
+    app.innerHTML = out.html;
+
+    // 标题 / 分享信息
+    document.title = out.title;
+    var og = document.querySelector('meta[property="og:title"]');
+    if (og) og.setAttribute("content", out.title);
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", out.title + " · 九型人格倾向测评");
+
+    // 雷达图
+    window.__TOKEN__ = code.slice(0, 12);
+    window.__SCORES__ = out.scores;
+    var rs = document.createElement("script");
+    rs.src = "assets/radar.js";
+    rs.defer = true;
+    document.body.appendChild(rs);
+
+    // 分数条动画
+    setTimeout(function () {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-w]"), function (el) {
+        el.style.width = el.getAttribute("data-w") + "%";
+      });
+    }, 120);
+
+    // FAQ 折叠 / 复制 / 反馈（结果页自身交互，不依赖 app.js）
+    Array.prototype.forEach.call(document.querySelectorAll(".faq-q"), function (b) {
+      b.addEventListener("click", function () { b.parentNode.classList.toggle("open"); });
+    });
+
+    var toast = document.getElementById("toast");
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("on");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(function () { toast.classList.remove("on"); }, 2200);
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+      b.addEventListener("click", function () {
+        var txt = location.href;
+        var done = function () { showToast("链接已复制"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done, done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+      });
+    });
+
+    var rating = 0, accurate = null;
+    var stars = document.querySelectorAll(".stars .star");
+    Array.prototype.forEach.call(stars, function (s) {
+      s.addEventListener("click", function () {
+        rating = parseInt(s.getAttribute("data-v"), 10);
+        Array.prototype.forEach.call(stars, function (x) {
+          x.classList.toggle("on", parseInt(x.getAttribute("data-v"), 10) <= rating);
+        });
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".yn button"), function (b) {
+      b.addEventListener("click", function () {
+        accurate = b.getAttribute("data-v") === "1";
+        Array.prototype.forEach.call(document.querySelectorAll(".yn button"), function (x) {
+          x.classList.remove("on");
+        });
+        b.classList.add("on");
+      });
+    });
+    var fbBtn = document.getElementById("fbSubmit");
+    if (fbBtn) fbBtn.addEventListener("click", function () {
+      if (!rating) { showToast("先给个星级吧"); return; }
+      try {
+        var fb = JSON.parse(localStorage.getItem("ennea_fb") || "[]");
+        fb.push({ token: code.slice(0, 12), rating: rating, accurate: accurate,
+                  comment: (document.getElementById("fbComment") || {}).value || "", ts: Date.now() });
+        localStorage.setItem("ennea_fb", JSON.stringify(fb));
+      } catch (e) {}
+      var f = document.getElementById("fbForm"), th = document.getElementById("fbThanks");
+      if (f) f.classList.add("hide");
+      if (th) th.classList.remove("hide");
+    });
+
+    // 移动端菜单
+    var mt = document.getElementById("menuToggle"), nav = document.getElementById("nav");
+    if (mt && nav) mt.addEventListener("click", function () { nav.classList.toggle("open"); });
+  }).catch(function (e) {
+    fatal("结果加载失败");
+  });
+})();
+</script>
+</body>
+</html>
